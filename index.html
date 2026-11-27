@@ -142,7 +142,7 @@ footer{margin-top:clamp(40px,6vw,88px);background:linear-gradient(var(--band1),v
 {
 const P = [
   {id:"ti-racconto-litalia", b:"TikTok", t:"#TiRaccontoLItalia", c:"TikTok Italia", kw:"382M views", col:["#e9554c","#7a1d17"],
-   hero:{v:"tiracconto-a"}, gal:[{v:"tiracconto-b"},{img:"media/tiracconto-kv.jpg",wide:1}],
+   hero:{v:"tiracconto-a"}, gal:[{v:"tiracconto-b"},{img:"m-tiracconto-kv.jpg",wide:1}],
    agency:"In-house", role:"Creative Strategy & Influencer Strategist", year:null, mk:"Italy · 20 regions",
    hook:"A national campaign that got Italy telling its own stories, one region a week.",
    ctx:["20 landing pages (H5), updated weekly to recap what was happening on the app. We worked closely with the Music Team on tailored weekly playlists, linked to the H5 to inspire creators and the community to add sounds to their videos.",
@@ -161,7 +161,7 @@ const P = [
    ctx:["On 18 May 2021 TikTok streamed an all-day LIVE relay through 23 museums in 12 countries, from Singapore to Mexico, via TikTok for Good. The Uffizi Galleries represented Italy.","At the time it was TikTok's longest culture LIVE to date."],
    res:[["23","museums"],["12","countries"],["2.2M+","viewers across the relay"]]},
   {id:"eurovision-2022", b:"TikTok × Eurovision", t:"Eurovision 2022", c:"TikTok", kw:"Go live", col:["#8c1a6b","#22051c"],
-   hero:{v:"eurovision-c"}, gal:[{img:"media/eurovision-kv.jpg",wide:1},{v:"eurovision-b"},{v:"eurovision-a"}],
+   hero:{v:"eurovision-c"}, gal:[{img:"m-eurovision-kv.jpg",wide:1},{v:"eurovision-b"},{v:"eurovision-a"}],
    agency:"In-house", role:"Creative Strategy & Influencer Strategist", year:"2022", mk:"Europe · Turin",
    hook:"TikTok as Official Entertainment Partner of the Eurovision Song Contest, Turin 2022.",
    ctx:["The two semi-finals and the Grand Final streamed LIVE from the @Eurovision account in a vertical format that combined the official broadcast with a backstage view, only on TikTok.","Around it: daily backstage content, artist programming and playlists celebrating the music, the countries and the contest's history."],
@@ -185,7 +185,7 @@ const P = [
    ctx:["On 15 December 2022 Andrea, Matteo and Virginia Bocelli performed a festive TikTok LIVE from Skyway Monte Bianco, 3,466 metres up, with music from their album A Family Christmas.","Part of a wider programme of music performances and exclusive interviews produced for TikTok LIVE: strategy, concept, workflow and sign-off."],
    res:[]},
   {id:"kelloggs", b:"Kellogg's", t:"Always-on social, Italy", c:"Kellogg's", kw:"15M reach", col:["#1c3aa0","#07123a"],
-   hero:{v:"kelloggs"}, gal:[{v:"kelloggs-b"},{img:"media/kelloggs-prank.jpg"}],
+   hero:{v:"kelloggs"}, gal:[{v:"kelloggs-b"},{img:"m-kelloggs-prank.jpg"}],
    agency:"Leo Burnett", role:"Social Media Strategy & Community Management", year:"2025", mk:"Italy",
    hook:"Reactive and always-on social for Kellogg's in Italy, across Krave, Extra, Chocos and Special K.",
    ctx:["Paid social on Meta and TikTok through 2025, with monthly social listening feeding the creative.","The Chocos frozen-cereal prank had the highest video completions of all reactive content in Italy in 2025. The Special K Protein post on TikTok was the top reach performer of the year."],
@@ -204,7 +204,7 @@ const P = [
         "We A/B tested sending people to the website against a native TikTok lead-gen form. The native form won so clearly that the test was switched off after 48 hours and all traffic moved to it."],
    res:[["1,744","leads from TikTok lead gen"],["£4.61","cost per lead vs £65.40 benchmark"],["148.9%","of opt-in target"]]},
   {id:"farfetch", b:"Farfetch", t:"Editorial & luxury partnerships", c:"Farfetch", kw:"9 markets", col:["#cfc6b8","#8d7f6c"], light:true,
-   hero:{img:"media/farfetch-store.jpg"}, gal:[{img:"media/farfetch-editorial.jpg",wide:1},{img:"media/farfetch-translation.jpg"},{img:"media/farfetch-nav.jpg",wide:1}],
+   hero:{img:"m-farfetch-store.jpg"}, gal:[{img:"m-farfetch-editorial.jpg",wide:1},{img:"m-farfetch-translation.jpg"},{img:"m-farfetch-nav.jpg",wide:1}],
    agency:"In-house", role:"Senior Account Partner", year:null, mk:"Italy · 9 markets",
    hook:"Account partner for Versace, Roberto Cavalli and Emilio Pucci, and the Italian voice of Farfetch editorial.",
    ctx:["Italian editorial and localisation for farfetch.com.","Co-led the rollout of XTM translation memory across 9 markets."],
@@ -222,13 +222,13 @@ const STILL = new Set(ORDER.slice(0, 11));
 const app = document.getElementById("app");
 const esc = s => String(s).replace(/[&<>"']/g, m => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m]));
 const bg = p => `background:linear-gradient(160deg,${p.col[0]},${p.col[1]})`;
-const poster = p => p.hero ? (p.hero.v ? `media/${p.hero.v}.jpg` : p.hero.img) : null;
+const poster = p => p.hero ? (p.hero.v ? `m-${p.hero.v}.jpg` : p.hero.img) : null;
 const thumb = p => {
   const ps = poster(p);
-  return `<div class="thumb${p.light&&!ps?" light":""}" style="${ps?"":bg(p)}">${ps?`<img src="${ps}" alt="" style="${p.fit?`object-fit:contain;background:${p.col[0]}`:""}">`:""}${p.hero&&p.hero.v?`<video muted loop playsinline preload="none" data-src="media/${p.hero.v}.mp4"></video>`:""}${ps?"":`<i>${esc(p.kw)}</i>`}</div>`;
+  return `<div class="thumb${p.light&&!ps?" light":""}" style="${ps?"":bg(p)}">${ps?`<img src="${ps}" alt="" style="${p.fit?`object-fit:contain;background:${p.col[0]}`:""}">`:""}${p.hero&&p.hero.v?`<video muted loop playsinline preload="none" data-src="m-${p.hero.v}.mp4"></video>`:""}${ps?"":`<i>${esc(p.kw)}</i>`}</div>`;
 };
 const media = (m, cls="") => m.v
-  ? `<video class="${cls}" muted loop playsinline autoplay preload="metadata" poster="media/${m.v}.jpg" src="media/${m.v}.mp4"></video>`
+  ? `<video class="${cls}" muted loop playsinline autoplay preload="metadata" poster="m-${m.v}.jpg" src="m-${m.v}.mp4"></video>`
   : `<img class="${cls}" src="${m.img}" alt="" loading="lazy">`;
 const field = v => v ? esc(v) : `<span class="tbc">TBC</span>`;
 
@@ -248,7 +248,7 @@ function home(){
   </section>
   <section class="sec" id="work">
     <div class="sec-hd"><h2>Work</h2><a class="note" href="#highlights">Read the highlights →</a></div>
-    <div class="grid">${P.filter(p => STILL.has(p.id)).map(p => `<a class="tile" href="#${p.id}"><div class="thumb"><img src="stills/${p.id}.jpg" alt="${esc(p.b)}, ${esc(p.t)}" loading="lazy"></div><div class="t"><b>${esc(p.b)}</b><span class="camp">${esc(p.t)}</span></div></a>`).join("")}</div>
+    <div class="grid">${P.filter(p => STILL.has(p.id)).map(p => `<a class="tile" href="#${p.id}"><div class="thumb"><img src="s-${p.id}.jpg" alt="${esc(p.b)}, ${esc(p.t)}" loading="lazy"></div><div class="t"><b>${esc(p.b)}</b><span class="camp">${esc(p.t)}</span></div></a>`).join("")}</div>
   </section>
   </div>`;
 }
@@ -262,7 +262,7 @@ function feature(p, i){
   const meta = [p.c, p.agency && p.agency !== "In-house" ? p.agency : null].filter(Boolean).map(esc).join(" · ");
   const ctx = p.ctx.find(x => !x.startsWith("Context to complete"));
   const m = p.hero.v
-    ? `<video muted loop playsinline preload="none" poster="media/${p.hero.v}.jpg" data-src="media/${p.hero.v}.mp4"></video>`
+    ? `<video muted loop playsinline preload="none" poster="m-${p.hero.v}.jpg" data-src="m-${p.hero.v}.mp4"></video>`
     : `<img src="${p.hero.img}" alt="" loading="lazy" style="${p.fit?`object-fit:contain;background:${p.col[0]}`:""}">`;
   return `<section class="feat${i % 2 ? " flip" : ""}" style="--tint:${p.col[0]}">
     <div class="wrap f-in">
@@ -305,7 +305,7 @@ function project(p){
   const ctx = p.ctx.filter(x => !x.startsWith("Context to complete"));
   const todo = p.ctx.find(x => x.startsWith("Context to complete"));
   const slot = m => m.v
-    ? `<video muted loop playsinline autoplay preload="metadata" poster="media/${m.v}.jpg" src="media/${m.v}.mp4"></video>`
+    ? `<video muted loop playsinline autoplay preload="metadata" poster="m-${m.v}.jpg" src="m-${m.v}.mp4"></video>`
     : `<img src="${m.img}" alt="" loading="lazy">`;
   return `<div class="wrap case">
     <a class="back" href="#work">← All work</a>
@@ -325,7 +325,7 @@ function project(p){
       </div>
     </div>
     ${rest.length ? `<h2 class="c-h">More from this campaign</h2><div class="strip">${rest.map(slot).join("")}</div>` : ""}
-    ${(() => { const L = P.filter(x => STILL.has(x.id)); const n = L[(L.indexOf(p) + 1) % L.length]; return `<a class="next" href="#${n.id}"><span class="next-l">Next →</span><img src="stills/${n.id}.jpg" alt=""><span class="next-t"><b>${esc(n.b)}</b>${esc(n.t)}</span></a>`; })()}
+    ${(() => { const L = P.filter(x => STILL.has(x.id)); const n = L[(L.indexOf(p) + 1) % L.length]; return `<a class="next" href="#${n.id}"><span class="next-l">Next →</span><img src="s-${n.id}.jpg" alt=""><span class="next-t"><b>${esc(n.b)}</b>${esc(n.t)}</span></a>`; })()}
   </div>`;
 }
 
